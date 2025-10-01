@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>⚗️ Chemiverse - The Infinite Chemistry Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo font-display auto-fit-text">⚗️ Chemiverse</h1>
+            <div class="level-display" id="level-display">
+                <div class="level-info">
+                    <span class="level-text auto-fit-medium">Level <span id="current-level">1</span></span>
+                    <span class="prestige-text auto-fit-medium" id="prestige-text" style="display: none;">⭐ P<span id="prestige-level">0</span></span>
+                </div>
+                <div class="xp-bar">
+                    <div class="xp-progress" id="xp-progress"></div>
+                    <span class="xp-text" id="xp-text">0 / 150 XP</span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button class="btn-secondary" id="sound-toggle-btn">🔊 Sound</button>
+                <button class="btn-secondary" id="theme-toggle-btn">🌙 Dark</button>
+                <button class="btn-secondary" id="chemidex-btn">📖 Chemidex</button>
+                <button class="btn-secondary" id="quests-btn">🎯 Quests</button>
+                <button class="btn-secondary" id="stats-btn">📊 Stats</button>
+                <button class="btn-secondary" id="reset-btn">🔄 Reset</button>
+                <button class="btn-secondary" id="enter-code-btn">Enter Code</button>
+            </div>
+        </header>
+
+
+        <!-- Main Lab Area -->
+        <main class="lab-workspace">
+            <!-- Reaction Area -->
+            <div class="reaction-zone">
+                <div class="reaction-header">
+                    <div class="reaction-controls">
+                        <button class="btn-secondary" id="add-slot-btn">+ Add Element</button>
+                        <button class="btn-secondary" id="add-box-btn">+ Add Box</button>
+                        <button class="btn-secondary" id="remove-box-btn">- Remove Box</button>
+                        <button class="btn-secondary" id="reset-boxes-btn">Reset Boxes</button>
+                        <button class="btn-secondary" id="clear-all-btn">Clear All</button>
+                        <button class="btn-secondary" id="balance-btn">Balance Equation</button>
+                    </div>
+                </div>
+                
+                <div class="reaction-equation">
+                    <div class="reactants-container" id="reactants-container">
+                        <!-- Dynamic reaction slots will be added here -->
+                    </div>
+                    <div class="reaction-arrow">→</div>
+                    <div class="products-container" id="products-container">
+                        <div class="result-slot" id="result-slot">
+                            <span class="slot-placeholder">Products will appear here</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Conditions Panel -->
+                <div class="conditions-panel">
+                    <h3>Conditions</h3>
+                    <div class="condition-toggles">
+                        <button class="condition-btn" data-condition="heat">🔥 Heat</button>
+                        <button class="condition-btn" data-condition="pressure">💠 Pressure</button>
+                        <button class="condition-btn" data-condition="catalyst">⚡ Catalyst</button>
+                    </div>
+                </div>
+
+                <!-- React Button -->
+                <button class="react-btn" id="react-btn">⚗️ React!</button>
+            </div>
+
+            <!-- Discovery Notification -->
+            <div class="discovery-notification" id="discovery-notification">
+                <div class="discovery-content">
+                    <div class="discovery-icon">🎉</div>
+                    <div class="discovery-text">
+                        <h3>New Discovery!</h3>
+                        <p id="discovery-name">Water (H₂O)</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Inventory Bar -->
+        <div class="inventory-bar">
+            <h3>Inventory</h3>
+            <div class="inventory-grid" id="inventory-grid">
+                <!-- Elements will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Chemidex Modal -->
+        <div class="modal-overlay" id="chemidex-modal">
+            <div class="modal-content chemidex-content">
+                <div class="modal-header">
+                    <h2>📖 Chemidex</h2>
+                    <button class="close-btn" id="close-chemidex">&times;</button>
+                </div>
+                <div class="chemidex-grid" id="chemidex-grid">
+                    <!-- Discoveries will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Enter Code Modal -->
+        <div class="modal-overlay" id="enter-code-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Enter Code</h2>
+                    <button class="close-btn" id="close-enter-code">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Enter a special code to unlock rewards:</p>
+                    <input type="text" id="code-input" placeholder="Enter code here..." maxlength="50">
+                    <div class="code-buttons">
+                        <button class="btn-primary" id="redeem-code-btn">Redeem Code</button>
+                        <button class="btn-secondary" id="cancel-code-btn">Cancel</button>
+                    </div>
+                    <div class="code-message" id="code-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quests Modal -->
+        <div class="modal-overlay" id="quests-modal">
+            <div class="modal-content quests-content">
+                <div class="modal-header">
+                    <h2>🎯 Quests & Challenges</h2>
+                    <button class="close-btn" id="close-quests">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="quest-tabs">
+                        <button class="quest-tab active" data-tab="available">Available</button>
+                        <button class="quest-tab" data-tab="active">Active</button>
+                        <button class="quest-tab" data-tab="completed">Completed</button>
+                    </div>
+                    <div class="quest-content">
+                        <div class="quest-list" id="available-quests">
+                            <!-- Available quests will be populated here -->
+                        </div>
+                        <div class="quest-list" id="active-quests" style="display: none;">
+                            <!-- Active quests will be populated here -->
+                        </div>
+                        <div class="quest-list" id="completed-quests" style="display: none;">
+                            <!-- Completed quests will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reset Modal -->
+        <div class="modal-overlay" id="reset-modal">
+            <div class="modal-content reset-content">
+                <div class="modal-header">
+                    <h2>🔄 Reset Game</h2>
+                    <button class="close-btn" id="close-reset">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Choose what you want to reset:</p>
+                    <div class="reset-options" id="reset-options">
+                        <!-- Reset options will be populated here -->
+                    </div>
+                    <div class="reset-confirmation" id="reset-confirmation" style="display: none;">
+                        <p class="reset-warning" id="reset-warning"></p>
+                        <div class="reset-buttons">
+                            <button class="btn-danger" id="confirm-reset-btn">Confirm Reset</button>
+                            <button class="btn-secondary" id="cancel-reset-btn">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Support Button -->
+    <div class="support-button">
+        <a href="https://ko-fi.com/codingcoliseum" target="_blank" rel="noopener noreferrer" title="Support the Developer">
+            <div class="support-icon">☕</div>
+            <div class="support-text">Support</div>
+        </a>
+    </div>
+
+    <script src="init.js"></script>
+    <script src="auto-resize-text.js"></script>
+    <script src="sound-manager.js"></script>
+    <script src="fun-facts.js"></script>
+    <script src="lab-data.js"></script>
+    <script src="chemical-api.js"></script>
+    <script src="chemical-data.js"></script>
+    <script src="rarity-system.js"></script>
+    <script src="quest-system.js"></script>
+    <script src="game-engine-enhanced.js"></script>
+    <script src="ui-controller-enhanced.js"></script>
+    <script src="touch-handler.js"></script>
+    <script src="mobile-enhancements.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
